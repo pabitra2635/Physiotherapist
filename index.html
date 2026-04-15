@@ -110,9 +110,16 @@
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
         }
+
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
     </style>
 </head>
-<body class="bg-lightBg text-gray-700 antialiased">
+<body class="bg-lightBg text-gray-700 antialiased" ondragstart="return false;" ondrop="return false;">
 
     <div class="bg-white py-3 px-4 md:px-8 lg:px-16 border-b border-gray-100 hidden md:block">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
@@ -998,6 +1005,22 @@
                     window.open(whatsappUrl, '_blank');
                 });
             }
+
+            document.addEventListener('contextmenu', event => event.preventDefault());
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'F12') {
+                    e.preventDefault();
+                }
+                
+                if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'c' || e.key === 'C' || e.key === 'a' || e.key === 'A')) {
+                    e.preventDefault();
+                }
+                
+                if (e.ctrlKey && e.shiftKey && (e.key === 'i' || e.key === 'I' || e.key === 'j' || e.key === 'J' || e.key === 'c' || e.key === 'C')) {
+                    e.preventDefault();
+                }
+            });
         });
     </script>
 </body>
